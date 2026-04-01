@@ -74,6 +74,28 @@ class DingTalkConfig(BaseChannelConfig):
     card_auto_layout: bool = False
 
 
+class DingTalkWebhookConfig(BaseChannelConfig):
+    """DingTalk Webhook channel: enterprise internal robot HTTP callback mode.
+
+    Unlike the stream-based DingTalk channel, this receives messages via HTTP
+    POST from DingTalk (no SDK required) and replies via sessionWebhook.
+
+    Configure the robot callback URL in DingTalk Open Platform to point to
+    ``https://<server><webhook_path>``.
+    """
+
+    secret_key: str = ""
+    """Outgoing token / HMAC signing secret configured in DingTalk."""
+    access_token: str = ""
+    """Robot access_token for proactive outbound sends (oapi.dingtalk.com/robot/send).
+    Not required for session replies."""
+    webhook_path: str = "/api/dingtalk-webhook/message"
+    """FastAPI route path for incoming POST callbacks. Must start with /api/."""
+    message_type: str = "markdown"
+    """Reply format: 'markdown' or 'text'."""
+    media_dir: Optional[str] = None
+
+
 class FeishuConfig(BaseChannelConfig):
     """Feishu/Lark channel: app_id, app_secret; optional encrypt_key,
     verification_token for event handler. media_dir for received media.
@@ -201,6 +223,7 @@ class ChannelConfig(BaseModel):
     imessage: IMessageChannelConfig = IMessageChannelConfig()
     discord: DiscordConfig = DiscordConfig()
     dingtalk: DingTalkConfig = DingTalkConfig()
+    dingtalk_webhook: DingTalkWebhookConfig = DingTalkWebhookConfig()
     feishu: FeishuConfig = FeishuConfig()
     qq: QQConfig = QQConfig()
     telegram: TelegramConfig = TelegramConfig()
@@ -1089,6 +1112,7 @@ ChannelConfigUnion = Union[
     IMessageChannelConfig,
     DiscordConfig,
     DingTalkConfig,
+    DingTalkWebhookConfig,
     FeishuConfig,
     QQConfig,
     TelegramConfig,

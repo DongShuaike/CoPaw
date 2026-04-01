@@ -19,6 +19,7 @@ from ..config.config import (
     DiscordConfig,
     TelegramConfig,
     DingTalkConfig,
+    DingTalkWebhookConfig,
     FeishuConfig,
     IMessageChannelConfig,
     QQConfig,
@@ -333,6 +334,68 @@ def configure_dingtalk(current_config: DingTalkConfig) -> DingTalkConfig:
     return current_config
 
 
+def configure_dingtalk_webhook(
+    current_config: DingTalkWebhookConfig,
+) -> DingTalkWebhookConfig:
+    """Configure DingTalk Webhook channel interactively."""
+    click.echo("\n=== Configure DingTalk Webhook Channel ===")
+    click.echo(
+        "This channel uses DingTalk's enterprise internal robot HTTP callback mode.\n"
+        "Configure the robot callback URL in the DingTalk Open Platform to point to:\n"
+        "  https://<your-server><webhook_path>\n"
+    )
+
+    enabled = prompt_confirm(
+        "Enable DingTalk Webhook channel?",
+        default=current_config.enabled,
+    )
+
+    if not enabled:
+        current_config.enabled = False
+        return current_config
+
+    current_config.enabled = True
+
+    secret_key = click.prompt(
+        "Secret Key (outgoing token / HMAC signing secret from DingTalk)",
+        default=current_config.secret_key or "",
+        hide_input=True,
+        type=str,
+    )
+    current_config.secret_key = secret_key
+
+    webhook_path = click.prompt(
+        "Webhook path (must start with /api/)",
+        default=current_config.webhook_path or "/api/dingtalk-webhook/message",
+        type=str,
+    )
+    current_config.webhook_path = webhook_path
+
+    message_type = click.prompt(
+        "Message type",
+        default=current_config.message_type or "markdown",
+        type=click.Choice(["markdown", "text"]),
+    )
+    current_config.message_type = message_type
+
+    bot_prefix = click.prompt(
+        "Bot prefix (optional, prepended to each reply)",
+        default=current_config.bot_prefix or "",
+        type=str,
+    )
+    current_config.bot_prefix = bot_prefix
+
+    access_token = click.prompt(
+        "Access Token for proactive sends (optional, oapi.dingtalk.com/robot/send)",
+        default=current_config.access_token or "",
+        hide_input=True,
+        type=str,
+    )
+    current_config.access_token = access_token
+
+    return current_config
+
+
 def configure_feishu(current_config: FeishuConfig) -> FeishuConfig:
     """Configure Feishu channel interactively."""
     click.echo("\n=== Configure Feishu Channel ===")
@@ -638,6 +701,7 @@ _ALL_CHANNEL_CONFIGURATORS = {
     "discord": ("Discord", configure_discord),
     "telegram": ("Telegram", configure_telegram),
     "dingtalk": ("DingTalk", configure_dingtalk),
+    "dingtalk_webhook": ("DingTalk Webhook", configure_dingtalk_webhook),
     "feishu": ("Feishu", configure_feishu),
     "qq": ("QQ", configure_qq),
     "console": ("Console", configure_console),

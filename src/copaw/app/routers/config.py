@@ -23,6 +23,7 @@ from ...config.config import (
     AgentsLLMRoutingConfig,
     ConsoleConfig,
     DingTalkConfig,
+    DingTalkWebhookConfig,
     DiscordConfig,
     FeishuConfig,
     HeartbeatConfig,
@@ -46,6 +47,7 @@ router = APIRouter(prefix="/config", tags=["config"])
 _CHANNEL_CONFIG_CLASS_MAP = {
     "telegram": TelegramConfig,
     "dingtalk": DingTalkConfig,
+    "dingtalk_webhook": DingTalkWebhookConfig,
     "discord": DiscordConfig,
     "feishu": FeishuConfig,
     "qq": QQConfig,

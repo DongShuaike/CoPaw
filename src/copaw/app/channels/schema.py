@@ -32,6 +32,7 @@ BUILTIN_CHANNEL_TYPES = (
     "imessage",
     "discord",
     "dingtalk",
+    "dingtalk_webhook",
     "feishu",
     "qq",
     "telegram",

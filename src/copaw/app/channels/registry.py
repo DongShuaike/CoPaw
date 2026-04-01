@@ -21,6 +21,7 @@ _BUILTIN_SPECS: dict[str, tuple[str, str]] = {
     "imessage": (".imessage", "IMessageChannel"),
     "discord": (".discord_", "DiscordChannel"),
     "dingtalk": (".dingtalk", "DingTalkChannel"),
+    "dingtalk_webhook": (".dingtalk_webhook", "DingTalkWebhookChannel"),
     "feishu": (".feishu", "FeishuChannel"),
     "qq": (".qq", "QQChannel"),
     "telegram": (".telegram", "TelegramChannel"),
